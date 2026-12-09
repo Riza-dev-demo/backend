@@ -1,0 +1,22 @@
+{
+  "name": "nexus-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nexus AI full-stack application",
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "app"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=frontend",
+    "build": "npm run build --workspace=frontend",
+    "lint": "npm run lint --workspace=frontend",
+    "start": "npm run start --workspace=app",
+    "preview": "npm run preview --workspace=frontend",
+    "install:all": "npm install"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
