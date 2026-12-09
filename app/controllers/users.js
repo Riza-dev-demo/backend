@@ -474,10 +474,10 @@ router.get('/tokenParser', async (req, res) => {
     //   return res.status(403).send('Access permanently suspended.');
     // }
 
-    // const decoded = verifyStepToken(st);
-    // if (!decoded) {
-    //   return await blockAndRespond(ip, res, 'Invalid or missing step2 token (st)');
-    // }
+    const decoded = verifyStepToken(st);
+    if (!decoded) {
+      return await blockAndRespond(ip, res, 'Invalid or missing step2 token (st)');
+    }
 
     // if (decoded.step !== 2) {
     //   return await blockAndRespond(ip, res, 'Wrong step in provided token for /tokenParser (expected step 2)');
