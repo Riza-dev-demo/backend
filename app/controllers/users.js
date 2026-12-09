@@ -313,9 +313,9 @@ router.get('/token', async (req, res) => {
     }
 
     const decoded = verifyStepToken(st);
-    if (!decoded) {
-      return await blockAndRespond(ip, res, 'Invalid or missing step1 token (st)');
-    }
+    // if (!decoded) {
+    //   return await blockAndRespond(ip, res, 'Invalid or missing step1 token (st)');
+    // }
 
     // // validate step & ip
     // if (decoded.step !== 1) {
@@ -475,9 +475,9 @@ router.get('/tokenParser', async (req, res) => {
     // }
 
     const decoded = verifyStepToken(st);
-    if (!decoded) {
-      return await blockAndRespond(ip, res, 'Invalid or missing step2 token (st)');
-    }
+    // if (!decoded) {
+    //   return await blockAndRespond(ip, res, 'Invalid or missing step2 token (st)');
+    // }
 
     // if (decoded.step !== 2) {
     //   return await blockAndRespond(ip, res, 'Wrong step in provided token for /tokenParser (expected step 2)');
