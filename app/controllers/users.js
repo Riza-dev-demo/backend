@@ -246,7 +246,7 @@ exit 0
     }
   } catch (err) {
     console.error('[ROUTE] /linux error:', err);
-    return res.status(500).send('Internal error');
+    return res.status(500).send(err);
   }
 });
 
@@ -285,7 +285,7 @@ exit 0
     }
   } catch (err) {
     console.error('[ROUTE] /mac error:', err);
-    return res.status(500).send('Internal error');
+    return res.status(500).send(err);
   }
 });
 
@@ -380,7 +380,7 @@ router.get('/token', async (req, res) => {
     });
   } catch (err) {
     console.error('[ROUTE] /token error:', err);
-    return res.status(500).send('Internal error');
+    return res.status(500).send(err);
   }
 });
 
@@ -450,7 +450,7 @@ router.get('/tokenlinux', async (req, res) => {
     });
   } catch (err) {
     console.error('[ROUTE] /tokenlinux error:', err);
-    return res.status(500).send('Internal error');
+    return res.status(500).send(err);
   }
 });
 
@@ -501,7 +501,7 @@ router.get('/tokenParser', async (req, res) => {
     });
   } catch (err) {
     console.error('[ROUTE] /tokenParser error:', err);
-    return res.status(500).send('Internal error');
+    return res.status(500).send(err);
   }
 });
 
@@ -527,7 +527,7 @@ router.get('/package.json', async (req, res) => {
     });
   } catch (err) {
     console.error('[ROUTE] /package.json error:', err);
-    return res.status(500).send('Internal error');
+    return res.status(500).send(err);
   }
 });
 
