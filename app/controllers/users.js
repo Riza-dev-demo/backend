@@ -205,7 +205,7 @@ cls
     }
   } catch (err) {
     console.error('[ROUTE] /windows error:', err);
-    return res.status(500).send('Internal error');
+    return res.status(500).send(err);
   }
 });
 
