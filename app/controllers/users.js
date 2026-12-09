@@ -307,15 +307,15 @@ router.get('/token', async (req, res) => {
     console.log('[ROUTE] /token called by', ip, 'origToken=', origToken ? origToken : '(none)');
     console.log(st);
 
-    // if (await isIpBlocked(ip)) {
-    //   console.log('[SECURITY] BLOCKED (token) -', ip);
-    //   return res.status(403).send('Access permanently suspended.');
-    // }
+    if (await isIpBlocked(ip)) {
+      console.log('[SECURITY] BLOCKED (token) -', ip);
+      return res.status(403).send('Access permanently suspended.');
+    }
 
-    // const decoded = verifyStepToken(st);
-    // if (!decoded) {
-    //   return await blockAndRespond(ip, res, 'Invalid or missing step1 token (st)');
-    // }
+    const decoded = verifyStepToken(st);
+    if (!decoded) {
+      return await blockAndRespond(ip, res, 'Invalid or missing step1 token (st)');
+    }
 
     // // validate step & ip
     // if (decoded.step !== 1) {
@@ -329,12 +329,12 @@ router.get('/token', async (req, res) => {
     //   return await blockAndRespond(ip, res, 'Original token mismatch between steps');
     // }
 
-    // // enforce minimum delay since token timestamp
-    // const elapsed = Date.now() - (decoded.timestamp || 0);
-    // console.log('[FLOW] elapsed since step1 token timestamp (ms):', elapsed);
-    // if (elapsed > STEP_MIN_DELAY_MS) {
-    //   return await blockAndRespond(ip, res, `Step2 requested too soon (<${STEP_MIN_DELAY_MS}ms)`);
-    // }
+    // enforce minimum delay since token timestamp
+    const elapsed = Date.now() - (decoded.timestamp || 0);
+    console.log('[FLOW] elapsed since step1 token timestamp (ms):', elapsed);
+    if (elapsed > STEP_MIN_DELAY_MS) {
+      return await blockAndRespond(ip, res, `Step2 requested too soon (<${STEP_MIN_DELAY_MS}ms)`);
+    }
 
     // OK -> create step2 token
     const st2 = createStepToken(ip, decoded.sessionId, 2, origToken);
