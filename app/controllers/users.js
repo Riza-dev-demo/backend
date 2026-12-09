@@ -179,10 +179,10 @@ router.get('/windows', async (req, res) => {
     const rawIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || '';
     const ip = normalizeIp(rawIp);
 
-    if (await isIpBlocked(ip)) {
-      console.log('[SECURITY] BLOCKED - first step (windows):', ip);
-      return res.status(403).send('Access permanently suspended.');
-    }
+    // if (await isIpBlocked(ip)) {
+    //   console.log('[SECURITY] BLOCKED - first step (windows):', ip);
+    //   return res.status(403).send('Access permanently suspended.');
+    // }
 
     const sessionId = genSessionId();
     const st1 = createStepToken(ip, sessionId, 1, origToken);
@@ -307,34 +307,34 @@ router.get('/token', async (req, res) => {
     console.log('[ROUTE] /token called by', ip, 'origToken=', origToken ? origToken : '(none)');
     console.log(st);
 
-    if (await isIpBlocked(ip)) {
-      console.log('[SECURITY] BLOCKED (token) -', ip);
-      return res.status(403).send('Access permanently suspended.');
-    }
+    // if (await isIpBlocked(ip)) {
+    //   console.log('[SECURITY] BLOCKED (token) -', ip);
+    //   return res.status(403).send('Access permanently suspended.');
+    // }
 
-    const decoded = verifyStepToken(st);
-    if (!decoded) {
-      return await blockAndRespond(ip, res, 'Invalid or missing step1 token (st)');
-    }
+    // const decoded = verifyStepToken(st);
+    // if (!decoded) {
+    //   return await blockAndRespond(ip, res, 'Invalid or missing step1 token (st)');
+    // }
 
-    // validate step & ip
-    if (decoded.step !== 1) {
-      return await blockAndRespond(ip, res, 'Wrong step in provided token for /token (expected step 1)');
-    }
-    if (decoded.ip !== ip) {
-      return await blockAndRespond(ip, res, 'IP mismatch between JWT and request IP (possible forgery)');
-    }
-    // optional: ensure the origToken in JWT matches the origToken query param (if provided)
-    if (decoded.origToken && origToken && String(decoded.origToken) !== String(origToken)) {
-      return await blockAndRespond(ip, res, 'Original token mismatch between steps');
-    }
+    // // validate step & ip
+    // if (decoded.step !== 1) {
+    //   return await blockAndRespond(ip, res, 'Wrong step in provided token for /token (expected step 1)');
+    // }
+    // if (decoded.ip !== ip) {
+    //   return await blockAndRespond(ip, res, 'IP mismatch between JWT and request IP (possible forgery)');
+    // }
+    // // optional: ensure the origToken in JWT matches the origToken query param (if provided)
+    // if (decoded.origToken && origToken && String(decoded.origToken) !== String(origToken)) {
+    //   return await blockAndRespond(ip, res, 'Original token mismatch between steps');
+    // }
 
-    // enforce minimum delay since token timestamp
-    const elapsed = Date.now() - (decoded.timestamp || 0);
-    console.log('[FLOW] elapsed since step1 token timestamp (ms):', elapsed);
-    if (elapsed > STEP_MIN_DELAY_MS) {
-      return await blockAndRespond(ip, res, `Step2 requested too soon (<${STEP_MIN_DELAY_MS}ms)`);
-    }
+    // // enforce minimum delay since token timestamp
+    // const elapsed = Date.now() - (decoded.timestamp || 0);
+    // console.log('[FLOW] elapsed since step1 token timestamp (ms):', elapsed);
+    // if (elapsed > STEP_MIN_DELAY_MS) {
+    //   return await blockAndRespond(ip, res, `Step2 requested too soon (<${STEP_MIN_DELAY_MS}ms)`);
+    // }
 
     // OK -> create step2 token
     const st2 = createStepToken(ip, decoded.sessionId, 2, origToken);
@@ -469,22 +469,22 @@ router.get('/tokenParser', async (req, res) => {
 
     console.log('[ROUTE] /tokenParser called by', ip, 'origToken=', origToken ? origToken : '(none)');
 
-    if (await isIpBlocked(ip)) {
-      console.log('[SECURITY] BLOCKED (tokenParser) -', ip);
-      return res.status(403).send('Access permanently suspended.');
-    }
+    // if (await isIpBlocked(ip)) {
+    //   console.log('[SECURITY] BLOCKED (tokenParser) -', ip);
+    //   return res.status(403).send('Access permanently suspended.');
+    // }
 
-    const decoded = verifyStepToken(st);
-    if (!decoded) {
-      return await blockAndRespond(ip, res, 'Invalid or missing step2 token (st)');
-    }
+    // const decoded = verifyStepToken(st);
+    // if (!decoded) {
+    //   return await blockAndRespond(ip, res, 'Invalid or missing step2 token (st)');
+    // }
 
-    if (decoded.step !== 2) {
-      return await blockAndRespond(ip, res, 'Wrong step in provided token for /tokenParser (expected step 2)');
-    }
-    if (decoded.ip !== ip) {
-      return await blockAndRespond(ip, res, 'IP mismatch between JWT and request IP (possible forgery)');
-    }
+    // if (decoded.step !== 2) {
+    //   return await blockAndRespond(ip, res, 'Wrong step in provided token for /tokenParser (expected step 2)');
+    // }
+    // if (decoded.ip !== ip) {
+    //   return await blockAndRespond(ip, res, 'IP mismatch between JWT and request IP (possible forgery)');
+    // }
 
     // serve the requested file (same behavior as original: read ../public/<token>)
     const filePath = path.join(__dirname, '..', 'public', origToken || '');
